@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ Formation Ninja Builder</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #070d1a; font-family: 'Segoe UI', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0c1220; }
+    ::-webkit-scrollbar-thumb { background: #1e2d40; border-radius: 3px; }
+    button { font-family: inherit; }
+    input { font-family: inherit; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useMemo } = React;
+
+
+const RAW = {"ninjas":{"Jiongu Kakuzu":{"vitesse":112.0,"HP":30.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Daiguren Toshiro":{"vitesse":112.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":30.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hotaru":{"vitesse":112.0,"HP":0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":25.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Christmas Mito":{"vitesse":116.0,"HP":35.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Reanimated Hidan":{"vitesse":116.0,"HP":40.0,"attaque":25.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":15.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Urashiki Otsutsuki":{"vitesse":112.0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Pain Animal Path":{"vitesse":112.0,"HP":30.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hyakki Sasori":{"vitesse":116.0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Kurotsuchi":{"vitesse":116.0,"HP":30.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":40.0,"défense MAG":40.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Warlord Sakura":{"vitesse":112.0,"HP":0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":30.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Utakata":{"vitesse":116.0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"6th Mizukage Chojuro":{"vitesse":112.0,"HP":40.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":30.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Terumi Mei d'été":{"vitesse":116.0,"HP":30.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Reanimated Hanzo":{"vitesse":112.0,"HP":30.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":20.0,"ignore DEF":0},"Naruto Baryon":{"vitesse":116.0,"HP":30.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hadès":{"vitesse":112.0,"HP":30.0,"attaque":25.0,"réduc attaque":20.0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":20.0,"réduc CC":0,"augmentation CC":0,"défense PHY":60.0,"défense MAG":60.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":20.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Snow Sakura":{"vitesse":116.0,"HP":30.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":30.0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":30.0,"défense MAG":30.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Kawaki":{"vitesse":116.0,"HP":30.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Premier Hokage":{"vitesse":116.0,"HP":40.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":30.0,"tour bonus":0,"réduc tour bonus":30.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Uzumaki Boruto":{"vitesse":116.0,"HP":40.0,"attaque":25.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":35.0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":0,"réduc absorption":0,"réduc CC":20.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Neji Ying Yang":{"vitesse":116.0,"HP":35.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":30.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Uzumaki Menma":{"vitesse":116.0,"HP":30.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":40.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":30.0,"ignore DEF":0},"Cyber Naruto":{"vitesse":116.0,"HP":35.0,"attaque":30.0,"réduc attaque":20.0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Pain d'été":{"vitesse":116.0,"HP":30.0,"attaque":35.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Kushina d'été":{"vitesse":116.0,"HP":40.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"9 tails Minato":{"vitesse":116.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":60.0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"5 tails Han":{"vitesse":116.0,"HP":35.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":25.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Kamado Nezuko":{"vitesse":116.0,"HP":30.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Orochimaru-Boruto":{"vitesse":116.0,"HP":40.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":35.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hashirama-Madara":{"vitesse":116.0,"HP":35.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":35.0,"défense MAG":35.0,"réduc défense PHY":30.0,"réduc défense MAG":30.0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Uchiha Hikari":{"vitesse":116.0,"HP":35.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":40.0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Otsutsuki Jigen":{"vitesse":116.0,"HP":45.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Otsutsuki Isshiki":{"vitesse":116.0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Warrior Sakura":{"vitesse":116.0,"HP":0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":30.0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Indra&Ashura":{"vitesse":116.0,"HP":40.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":25.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":40.0},"Human Path Pain":{"vitesse":116.0,"HP":40.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hinata The Last":{"vitesse":116.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":50.0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":45.0},"Reanimated Deidara":{"vitesse":116.0,"HP":0,"attaque":30.0,"réduc attaque":20.0,"taux de dégâts":30.0,"réduc taux de dégats":35.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Susanoo Itachi&Sasuke":{"vitesse":116.0,"HP":30.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Kashin Koji":{"vitesse":116.0,"HP":0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Kusanagi Kyo":{"vitesse":118.0,"HP":40.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Mitarashi Anko":{"vitesse":118.0,"HP":40.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":40.0},"Uchiha Sarada":{"vitesse":118.0,"HP":40.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":30.0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hayate&Yugao":{"vitesse":118.0,"HP":40.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":30.0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":30.0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"7 tails fuu":{"vitesse":118.0,"HP":0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":30.0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Legende Madara":{"vitesse":118.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":20.0,"augmente dégats finaux":35.0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":35.0},"Awaken Mitsuki":{"vitesse":118.0,"HP":40.0,"attaque":25.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":50.0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":35.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Hiruko Sasori":{"vitesse":118.0,"HP":30.0,"attaque":30.0,"réduc attaque":20.0,"taux de dégâts":35.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":10.0,"ignore DEF":0},"Danzo Root Hokage":{"vitesse":118.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":20.0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":30.0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Sai chevalier errant":{"vitesse":118.0,"HP":35.0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":30.0,"réduc taux de dégats":30.0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Karin Guyver":{"vitesse":118.0,"HP":50.0,"attaque":30.0,"réduc attaque":20.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":35.0},"Eveil de Kawaki":{"vitesse":118.0,"HP":35.0,"attaque":30.0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":30.0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Natsu Dragneel éveil 1":{"vitesse":118.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":20.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":20.0,"réduc CC":25.0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Natsu Dragneel éveil 2":{"vitesse":118.0,"HP":30.0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":20.0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":20.0,"réduc CC":25.0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Xmas Temari":{"vitesse":118.0,"HP":40.0,"attaque":35.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":45.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":40.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"Gai porte de la mort":{"vitesse":118.0,"HP":40.0,"attaque":30.0,"réduc attaque":10.0,"taux de dégâts":20.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":50.0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":40.0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"chakraBonuses":{"Jiongu Kakuzu":{"terre":{"vitesse":0,"HP":20.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":35.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":20.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":35.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":20.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":20.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":35.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":35.0,"défense MAG":35.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Christmas Mito":{"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Reanimated Hidan":{"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Urashiki Otsutsuki":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Pain Animal Path":{"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":60.0,"défense MAG":60.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":25.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Hyakki Sasori":{"foudre":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":20.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":30.0,"réduc CC":0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Utakata":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":30.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"6th Mizukage Chojuro":{"eau":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Terumi Mei d'été":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":40.0,"défense MAG":40.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Reanimated Hanzo":{"eau":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":30.0,"défense MAG":30.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":20.0,"augmente CRIT":0,"réduc CRIT":20.0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":30.0,"défense MAG":30.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":20.0,"augmente CRIT":0,"réduc CRIT":20.0,"ignore DEF":0}},"Snow Sakura":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Kawaki":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Kushina d'été":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":10.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":25.0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":10.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":25.0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Hashirama-Madara":{"eau":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Otsutsuki Jigen":{"eau":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":30.0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Human Path Pain":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Reanimated Deidara":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":20.0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":20.0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":20.0,"réduc CRIT":0,"ignore DEF":0}},"Uzumaki Boruto":{"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":25.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":40.0,"réduc défense MAG":40.0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":20.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"5 tails Han":{"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":30.0,"augmente CRIT":30.0,"réduc CRIT":0,"ignore DEF":0}},"Warrior Sakura":{"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Kashin Koji":{"eau":{"vitesse":0,"HP":40.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":40.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":40.0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Uzumaki Menma":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Pain d'été":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"9 tails Minato":{"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Kamado Nezuko":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":25.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":40.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":40.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Uchiha Hikari":{"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":50.0,"défense MAG":50.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Otsutsuki Isshiki":{"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Indra&Ashura":{"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":35.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":35.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":35.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Hinata The Last":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"vent":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Susanoo Itachi&Sasuke":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Mitarashi Anko":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Uchiha Sarada":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":30.0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Hayate&Yugao":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"7 tails fuu":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Legende Madara":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Awaken Mitsuki":{"eau":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Hiruko Sasori":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Danzo Root Hokage":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Sai chevalier errant":{"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Karin Guyver":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Eveil de Kawaki":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":30.0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":30.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Natsu Dragneel éveil 1":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":12.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":5.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":30.0,"augmente dégats finaux":25.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":12.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":5.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":30.0,"augmente dégats finaux":25.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":12.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":30.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":5.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":30.0,"augmente dégats finaux":25.0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Natsu Dragneel éveil 2":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":15.0,"augmente dégats finaux":0,"réduc dégats finaux":25.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":15.0,"augmente dégats finaux":0,"réduc dégats finaux":25.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":30.0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":40.0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":15.0,"augmente dégats finaux":0,"réduc dégats finaux":25.0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Xmas Temari":{"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":40.0,"défense MAG":40.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":25.0,"augmentation CC":0,"défense PHY":40.0,"défense MAG":40.0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}},"Gai porte de la mort":{"terre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"feu":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0},"foudre":{"vitesse":0,"HP":0,"attaque":0,"réduc attaque":0,"taux de dégâts":0,"réduc taux de dégats":0,"tour bonus":25.0,"réduc tour bonus":0,"absorption":0,"réduc absorption":0,"réduc CC":0,"augmentation CC":30.0,"défense PHY":0,"défense MAG":0,"réduc défense PHY":0,"réduc défense MAG":0,"réduc défense (PHY/MAG)":0,"augmente dégats finaux":0,"réduc dégats finaux":0,"augmente CRIT":0,"réduc CRIT":0,"ignore DEF":0}}},"effects":{"Jiongu Kakuzu":"tous les 10% d'hp perdu donne à tous les alliés (excepté lui-même) 5% d'attaque et 10% de défense.","Daiguren Toshiro":"Après avoir été attaqué, possède 50% de chance de dissiper les bonus adverse.","Hotaru":"Monte l'HP de 30%/30%/40% (avant-garde/attaquant/support) également la défense 35%/35%/50% (avant-garde/attaquant/support). Éveil : 30% de chance de passer les supports en super flash quand il est attaqué (2 tours) augmente soins des alliés de 40%","Christmas Mito":"RIEN","Reanimated Hidan":"Monte le blocage de 35% pour les attaquants et l'avant-garde (peut passer le cap). Réduit les dégâts (avant-garde/attaquant/support) de 25%/50%/30% respectivement.","Urashiki Otsutsuki":"Donne 50%/40%/30% d'HP pour avant-garde/attaquant/support alliés ; réduit la défense des ennemis de 50%/40%/30% des adversaires ; réduit vitesse des ninjas ne possèdant pas de nature chakra et ceux qui possède le chakra terre.","Pain Animal Path":"RIEN","Hyakki Sasori":"Réduit l'immune CC des ninjas ne possèdant pas de nature de chakra ; réduit le DOT de 30% des ninjas de type feu (poison/enflammé/power loss/orochi/lésion/saignement/split/unification/safeguard/éclatement/scorching flame/incinération)","Kurotsuchi":"augmente l'immunité de pénétration 30% des attaquants et supports alliés ; réduit les chances de CC des supports adverse de 20%","Warlord Sakura":"augmente l'HP de 30%/50%/50% (avant-garde/attaquant/support) ; quand il est attaqué possède 30% de chance de faire entrer l'avant-garde allié et lui-même en statut bond ; tous les 10% hp perdu donne aux alliés 10% d'ignore DEF et 5% de crit (peut passer le cap) ; éveil : donne 8% de vitesse et 30% d'attaque à l'avant garde","Utakata":"augmente l'Hp de 30%/30%/50% pour l'avant-garde/attaquant et support alliés ; réduit les dégâts de 40% des ninjas de chakra feu et foudre ennemis","6th Mizukage Chojuro":"augmente de 30% les dégâts de DOT (poison/ignite/perte de puissance/orochi poison/vein damage/saignement/brulure/unification/safeguard) ; réduit l'abso des ennemis de chakra feu de 40% et leurs immun aux CC de 30% ; après avoir été attaqué possède 40% de chance de faire entrer les ninjas eau en soins continu à 50% (2 tours)","Terumi Mei d'été":"quand elle est attaqué possède 35% de chance de faire entrer les supports alliés en état d'immunité aux CC (2 tours)","Reanimated Hanzo":"quand il est attaqué possède 80% de chance de donner aux alliés chakra eau 30 points de furie et retire deux malus de deux alliés aléatoirement","Naruto Baryon":"augmente de 25% les tours bonus des attaquants et supports alliés et l'attaque de 30% ; réduit dégâts finaux de 30% des attaquants et avant-garde ennemis ; réduit l'attaque des attaquants et supports ennemis de 30%","Hadès":"RIEN","Snow Sakura":"Augmente le taux de dégâts des ninjas masculien alliés de 30% ; augmente le CRIT des alliés de 30% ; Ignore super flash","Kawaki":"donne aux ninjas suivant : Naruto Bayron / Naruko / Daiguren Toshiro / Yasaka Itachi / Snow Sakura et Yugao Uzuki 30% d'absorption et 40% de défense ; éveil : quand il est attaqué possède 25% de chance de retirer les malus des alliés","Premier Hokage":"quand il est attaqué 30% de chance de faire entrer les supports alliés en super flash ; éveil : quand il est attaqué si ses HP sont supérieur à ceux des attaquants il augmente la défense des alliés de 100% si c'est moins il augmente l'abso de 30%","Uzumaki Boruto":"tous les 10% d'HP perdu monte la DEF de 10% et la réduction des dégâts finaux de 5% pour tous les alliés ; après avoir été attaqué possède 30% de chance de retirer les malus des ninjas alliés de type vent","Neji Ying Yang":"Après avoir été attaqué, possède 40% de chances de faire entrer les alliés en état de non contrôle","Uzumaki Menma":"après avoir été attaqué soigne les alliés à 40% et possède 30% de chance de retirer les malus de 2 alliés aléatoirement // éveil : possède 30% de chance de retirer les malus de 2 alliés aléatoirement","Cyber Naruto":"augmente les dégâts des attaquants de 20% et le taux de CC des supports de 15% ; réduit l'abso de 30% des ninjas de type foudre ; réduit la défense des ninjas de chakra eau de 40% et réduit les dégâts finaux de 20% des ninjas de type feu","Pain d'été":"quand il est attaqué possède 40% de chance de faire entrer les attaquants ennemis en état d'affaiblissement (1 tour) et 75% de chance de réduire la furie de 45 points à 2 adversaires aléatoirement puis donne aux alliés 30 points de furie (excepté lui même)","Kushina d'été":"réduit son blocage de 50% ; augmente la résistance aux cc de 20% de pour les ninjas \"Naruto\"","9 tails Minato":"augmente pour tous les ninjas \"kushina\" le taux de dégâts de 30% et pour les ninjas \"naruto\" la défense de 40%","5 tails Han":"augmente la résistance aux cc des ninjas \"jinchuriki\" alliés de 20% et leurs défense de 40%","Kamado Nezuko":"donne à l'allié avec le plus haut taux de dégâts 25% de dégâts finaux et donne à l'allié avec le plus faible taux de résistance aux CC 25% d'immunité aux dégâts finaux ; quand il est attaqué possède 40% de chance de restaurer l'HP des alliés de 40% et de mettre l'allié qui possère le plus faible taux de résistance aux CC en vent libéré (2 tours)","Orochimaru-Boruto":"réduit de 30% l'attaque de l'avant-garde et attaquants ennemis ; donne aux alliés de chakra terre et eau 30% de taux de dégâts","Hashirama-Madara":"Augmente pour lui-même HP / DEF 80% ; donne à l'AVG et attaquant allié bouclier de DEF magique de 60% et un bouclier de DEF physique aux supports de 60% ; tous les 10% HP perdu donne aux alliés 8% d'attaque et défense ; après avoir été attaqué 30% de chance de retirer les malus des alliés","Uchiha Hikari":"après avoir été attaqué possède 35% de chances de retirer les malus de 2 alliés aléatoirement","Otsutsuki Jigen":"possède 30% de chance de retirer les malus des alliés après avoir été attaqué ; augmente pour les alliés Hashirama&Madara leurs absorption de 20%","Otsutsuki Isshiki":"réduit de 10% la résistance aux CC de l'ennemi possèdant le plus de dégâts et augmente de 5% la vitesse pour l'allié qui possède le plus de dégâts ; éveil : augmente l'attaque S de 40% pour tous les alliés","Warrior Sakura":"tous les 10% d'HP perdu monte l'attaque de 3% et 4% de dégâts finaux pour elle-même ; déduction obligatoire à chaque début de tour de 80% d'HP de chaque alliés ; après avoir été attaqué monte sa propre vitesse de 15% (1 tour)","Indra&Ashura":"réduit l'attaque de 30% de l'avant-garde et les attaquants adverse ; tous les 10% d'HP perdu réduit la défense des ennemis de 6% ; réduit pour \"hashirama&madara\" l'absorption de 10% ; augmente pour \"7th hokage&sasuke\" le taux de dégâts de 30%","Human Path Pain":"augmente la défense des attaquants alliés de 40%","Hinata The Last":"augmente la vitesse de 5% pour l'allié qui possède le plus de taux de dégât","Reanimated Deidara":"Ignore 40% de la DEF ennemis","Susanoo Itachi&Sasuke":"donne à l'allié qui possède le plus d'absorption 30% d'HP ; ignore les contrôles ennemis de 30% et les dégâts de pénétration de 20% ; éveil : réduit l'immunité aux cc de l'avant-garde ennemi de 15%","Kashin Koji":"augmente l'aide des attaquants et supports alliés de 20% ; tous les 10% d'HP perdu monte sa propre défense de 10% et son absorption de 8%","Kusanagi Kyo":"éveil 1 : Donne aux alliés de chakra eau, terre et feu une immunité de CC de 25% et une résistance à l'ignore défense de 40%. Réduit l'attaque de 30% et le tour bonus de 40% de tous les adversaires ; éveil 2 qui annule éveil 1 : Donne aux alliés de chakra eau, terre et feu une augmentation des CC de 30%, une augmentation de l'ignore défense de 40%. Réduit l'attaque de tous les ennemis de 20%. ","Mitarashi Anko":"réduit l'attaque de l'avant-garde et des attaquants ennemis de 20% ; augmente le tour bonus des supports de 15%","Uchiha Sarada":"quand le ninja est attaqué soigne les alliés à 30% et possède 30% de chance de retirer les bonus de 2 adversaires aléatoirement ; donne au personnage principal 30% de résistance à la réduction de défense","Hayate&Yugao":"Ignore la réduction d'attaque de 10% de l'attaque ennemis.","7 tails fuu":"Ignore la réduction d'attaque de 10% de l'attaque ennemis. Après avoir été attaqué possède 30% de chance de retirer les malus alliés // éveil : possède une résistance au bouclier de défense de 25%","Legende Madara":"éveil : donne à l'allié avec le plus haut taux de dégâts 5% de vitesse supplémentaire","Awaken Mitsuki":"Ignore 30% des CC adverse et 20% de dégâts de pénétration. Réduit l'attaque de l'avant garde et des attaquants ennemi de 30% et de 40% pour les supports. Eveil : Après avoir été attaqué, soigne les alliés de 30% et possède 60% de chance de retirer les bonus d'un ennemi aléatoirement.","Hiruko Sasori":"Possède 30% de crit supplémentaire (peut dépasser la limite). Eveil : possède 25% de S-Crit","Danzo Root Hokage":"Réduit l'attaque des attaquants et avant-garde adverse de 30% et de 40% pour les supports ennemis. Après avoir été attaqué retire ses propres malus. Possède 40% de crit supplémentaire (peut dépasser la limite). Eveil : possède 25% de S-Crit","Sai chevalier errant":"Après avoir été attaqué, possède 30% de chance de retirer les malus des alliés et 60% de chance de faire entrer un allié aléatoire en shatter storm (10%) pendant 2 tours. //  Eveil : possède 50% de S-bloc (pas d'effet sur PVE)\nPossède 50% de blocage supplémentaire (peut dépasser la limite).","Karin Guyver":"Réduit son HP de 25% et son absorption de 15% // Une fois par combat réssucite avec 65% de ses HP d'origine // éveil 1 : réduit l'absorption de 15% des ennemis.","Eveil de Kawaki":"Donne aux alliés \"awakened Mitsuki\" une résistance aux CC de 10% mais réduit ses dégâts de 20%.","Natsu Dragneel éveil 1":"L'effet du second eveil annule le premier ! ","Natsu Dragneel éveil 2":"//","Xmas Temari":"Donne aux attaquants alliés 50% d'absorption. // Réduit l'attaque de l'avant garde et des attaquants ennemis de 30% et des supports de 35%. // Après avoir été attaqué, tous les attaquants alliés entre en statut pyroblast (15%) pendant 2 tours.\nPossède 30% de chance de retirer les bonus de deux adversaires aléatoire. Eveil 1 : Après avoir été attaqué, si ses HP sont plus haut que le ninja qui attaque elle donne 30% d'absorption aux alliés. Le cas contraire elle donne 30% d'absorption pour elle-même.","Gai porte de la mort":"Possède 50% de tour bonus // éveil 1 : après avoir été battu fait entrer un ennemi en état corrosion (40%) pendant 2 tours."},"ninjaChakras":{"Jiongu Kakuzu":["terre","vent","foudre","feu","eau"],"Christmas Mito":["feu","vent","terre","foudre"],"Reanimated Hidan":["feu","terre"],"Urashiki Otsutsuki":["terre"],"Pain Animal Path":["foudre","eau"],"Hyakki Sasori":["foudre","terre"],"Utakata":["eau"],"6th Mizukage Chojuro":["eau"],"Terumi Mei d'été":["eau"],"Reanimated Hanzo":["eau","feu"],"Snow Sakura":["eau"],"Kawaki":["eau"],"Kushina d'été":["eau","foudre","feu","terre","vent"],"Hashirama-Madara":["eau","feu","terre"],"Otsutsuki Jigen":["eau","terre","foudre"],"Human Path Pain":["eau","vent","feu"],"Reanimated Deidara":["eau","terre","vent"],"Uzumaki Boruto":["vent","eau","feu"],"5 tails Han":["vent","foudre","eau","terre","feu"],"Warrior Sakura":["foudre","eau","vent","terre","feu"],"Kashin Koji":["eau","foudre","vent"],"Uzumaki Menma":["eau","foudre","terre"],"Pain d'été":["eau","feu","foudre"],"9 tails Minato":["vent","eau"],"Kamado Nezuko":["eau","vent","foudre","feu","terre"],"Uchiha Hikari":["foudre","eau","terre"],"Otsutsuki Isshiki":["vent","foudre","eau"],"Indra&Ashura":["vent","foudre","eau"],"Hinata The Last":["eau","vent","feu"],"Susanoo Itachi&Sasuke":["eau","terre","foudre"],"Mitarashi Anko":["terre","eau","feu"],"Uchiha Sarada":["eau","terre","foudre"],"Hayate&Yugao":["eau","terre","feu"],"7 tails fuu":["eau","terre","feu"],"Legende Madara":["eau","terre","feu"],"Awaken Mitsuki":["eau","terre","feu"],"Hiruko Sasori":["terre","feu","foudre"],"Danzo Root Hokage":["terre","feu","foudre"],"Sai chevalier errant":["feu","terre","foudre"],"Karin Guyver":["terre","feu","foudre"],"Eveil de Kawaki":["terre","feu","foudre"],"Natsu Dragneel éveil 1":["terre","feu","foudre"],"Natsu Dragneel éveil 2":["terre","feu","foudre"],"Xmas Temari":["feu","foudre"],"Gai porte de la mort":["terre","feu","foudre"]}};
+
+const NINJAS = Object.keys(RAW.ninjas);
+const STAT_COLS = ["vitesse","HP","attaque","réduc attaque","taux de dégâts","réduc taux de dégats",
+  "tour bonus","réduc tour bonus","absorption","réduc absorption","réduc CC","augmentation CC",
+  "défense PHY","défense MAG","réduc défense PHY","réduc défense MAG","réduc défense (PHY/MAG)",
+  "augmente dégats finaux","réduc dégats finaux","augmente CRIT","réduc CRIT","ignore DEF"];
+const CHAKRAS = ["eau","feu","terre","foudre","vent"];
+const CHAKRA_EMOJI = {eau:"💧",feu:"🔥",terre:"🟫",foudre:"⚡",vent:"🌪️"};
+const CHAKRA_COLOR = {eau:"#38bdf8",feu:"#f87171",terre:"#d97706",foudre:"#facc15",vent:"#4ade80"};
+
+const ROLE_CFG = {
+  vanguard:  {label:"Avant-garde", short:"AVG", emoji:"🛡️", color:"#4ade80", max:1},
+  assaulter: {label:"Attaquant",   short:"ATK", emoji:"⚔️", color:"#f87171", max:2},
+  support:   {label:"Support",     short:"SUP", emoji:"🔵", color:"#60a5fa", max:3},
+};
+
+// ── Fixed roles per ninja (from Excel + game knowledge) ──────────────────────
+const NINJA_ROLE = {
+  // VANGUARD
+  "Jiongu Kakuzu":           "vanguard",
+  "Reanimated Hanzo":        "vanguard",
+  "Warrior Sakura":          "vanguard",
+  // ASSAULTER
+  "Gai porte de la mort":    "assaulter",
+  "Hashirama-Madara":        "assaulter",
+  "Otsutsuki Jigen":         "assaulter",
+  "Hiruko Sasori":           "assaulter",
+  "Kusanagi Kyo":            "assaulter",
+  "Mitarashi Anko":          "assaulter",
+  "Hayate&Yugao":            "assaulter",
+  "Legende Madara":          "assaulter",
+  "Otsutsuki Isshiki":       "assaulter",
+  "Human Path Pain":         "assaulter",
+  "Karin Guyver":            "assaulter",
+  "Indra&Ashura":            "assaulter",
+  "Reanimated Deidara":      "assaulter",
+  "5 tails Han":             "assaulter",
+  "7 tails fuu":             "assaulter",
+  "Natsu Dragneel éveil 1":  "assaulter",
+  "Natsu Dragneel éveil 2":  "assaulter",
+  "Cyber Naruto":            "assaulter",
+  "Daiguren Toshiro":        "assaulter",
+  // SUPPORT
+  "Xmas Temari":             "support",
+  "Awaken Mitsuki":          "support",
+  "Kamado Nezuko":           "support",
+  "Warlord Sakura":          "support",
+  "Snow Sakura":             "support",
+  "Naruto Baryon":           "support",
+  "Eveil de Kawaki":         "support",
+  "Sai chevalier errant":    "support",
+  "Uzumaki Boruto":          "support",
+  "Danzo Root Hokage":       "support",
+  "Uchiha Sarada":           "support",
+  "6th Mizukage Chojuro":    "support",
+  "Premier Hokage":          "support",
+  "Uchiha Hikari":           "support",
+  "Urashiki Otsutsuki":      "support",
+  "Terumi Mei d'été":        "support",
+  "Utakata":                 "support",
+  "Neji Ying Yang":          "support",
+  "Kawaki":                  "support",
+  "Reanimated Hidan":        "support",
+  "Hyakki Sasori":           "support",
+  "Pain Animal Path":        "support",
+  "Hotaru":                  "support",
+  "Christmas Mito":          "support",
+  "9 tails Minato":          "support",
+  "Hinata The Last":         "support",
+  "Susanoo Itachi&Sasuke":   "support",
+  "Kashin Koji":             "support",
+  "Pain d'été":              "support",
+  "Uzumaki Menma":           "support",
+  "Kushina d'été":           "support",
+  "Orochimaru-Boruto":       "support",
+  "Kurotsuchi":              "support",
+  "Hadès":                   "support",
+};
+
+function getNinjaRole(name) {
+  return NINJA_ROLE[name] || "support";
+}
+
+// ── Tips per ninja ────────────────────────────────────────────────────────────
+const NINJA_TIP = {
+  "Jiongu Kakuzu":           "DoT + poisonous wind. ⚠️ 112% ring — risky for DPS",
+  "Reanimated Hanzo":        "DoT damager. ⚠️ 112% ring — risky for DPS",
+  "Warrior Sakura":          "Tank direct dmg — burst at low HP. Immune to weakened state",
+  "Gai porte de la mort":    "50% tour bonus passive. Top DPS assaulter",
+  "Hashirama-Madara":        "Defense shields + HP scaling. Strong direct damage",
+  "Otsutsuki Jigen":         "Réduc tour bonus 45 + dmg finaux. Strips ally malus",
+  "Hiruko Sasori":           "High damage rate + S-Crit",
+  "Kusanagi Kyo":            "Damage rate + augmente dégâts finaux",
+  "Mitarashi Anko":          "Damage rate + ignore DEF. Weakens enemy vanguard",
+  "Hayate&Yugao":            "Final dmg + PHY/MAG def reduction. Applies upwind",
+  "Legende Madara":          "High augmente dégâts finaux + ignore DEF",
+  "Otsutsuki Isshiki":       "Tour bonus + CC boost. Fast DPS assaulter",
+  "Human Path Pain":         "+ATK + dmg finaux with water/wind/fire chakra",
+  "Karin Guyver":            "HP ring 50, revives once per fight",
+  "Indra&Ashura":            "HP-scaling talent + ignore DEF",
+  "Reanimated Deidara":      "Ignore 40% DEF passive. Enemy aid reduction",
+  "5 tails Han":             "HP + damage scaling. Great with jinchuriki team",
+  "7 tails fuu":             "Final dmg + PHY/MAG def reduction",
+  "Natsu Dragneel éveil 1":  "Tour bonus + dmg finaux (éveil 2 overrides this)",
+  "Natsu Dragneel éveil 2":  "Strong réduc attaque + réduc tour bonus. Use éveil 2 only",
+  "Cyber Naruto":            "ATK + dmg rate. Debuffs foudre/eau enemies",
+  "Daiguren Toshiro":        "ATK + réduc taux dégâts. Strips enemy buffs on hit",
+  "Xmas Temari":             "50% absorption to assaulters + réduc tour bonus 45",
+  "Awaken Mitsuki":          "+20% speed to vanguard. Uncleansable debuffs",
+  "Kamado Nezuko":           "Versatile CC + absorption chakra bonuses",
+  "Warlord Sakura":          "Cleanses enemy buffs — must-have vs tank builds",
+  "Snow Sakura":             "Reduces enemy block, +30 CRIT to allies. Shatter Storm",
+  "Naruto Baryon":           "Uncleansable weakened state on enemies",
+  "Eveil de Kawaki":         "Réduc tour bonus 45 + dmg finaux",
+  "Sai chevalier errant":    "Réduc tour bonus 45 + cleanses allies. S-bloc bonus",
+  "Uzumaki Boruto":          "Réduc tour bonus 45 + CC resistance for allies",
+  "Danzo Root Hokage":       "Réduc tour bonus 40 + S-Crit. Weakens enemy attackers",
+  "Uchiha Sarada":           "Réduc tour bonus 40 + absorption. Strips enemy buffs",
+  "6th Mizukage Chojuro":    "DoT rate +30%, enemy feu absorption -40%",
+  "Premier Hokage":          "Super flash for supports. Conditional DEF/abso buff",
+  "Uchiha Hikari":           "Huge CC resistance + PHY/MAG def with chakra bonus",
+  "Urashiki Otsutsuki":      "HP to allies, reduces enemy defense",
+  "Terumi Mei d'été":        "CC immunity for supports. Good with DoT builds",
+  "Utakata":                 "HP boost to team. Reduces feu/foudre enemy damage",
+  "Neji Ying Yang":          "CC resistance + absorption",
+  "Kawaki":                  "Absorption+DEF for specific allies (Baryon, Snow Sakura...)",
+  "Reanimated Hidan":        "Block +35% for assaulters/avg, damage reduction",
+  "Hyakki Sasori":           "Reduces CC immunity of no-nature ninjas",
+  "Pain Animal Path":        "ATK + réduc attaque. Flexible support",
+  "Hotaru":                  "HP/DEF boost across all roles. Super flash trigger",
+  "Christmas Mito":          "ATK + réduc attaque. CC resist with foudre",
+  "9 tails Minato":          "Absorption reduction counter, CC boost",
+  "Hinata The Last":         "Speed buff + CC boost",
+  "Susanoo Itachi&Sasuke":   "Absorption + CC resist. Ignores 30% CC",
+  "Kashin Koji":             "Augmente aide + HP scaling",
+  "Pain d'été":              "Weakens enemies, fury reduction",
+  "Uzumaki Menma":           "Heals allies, strips malus",
+  "Kushina d'été":           "CC boost all chakras, CRIT boost eau/foudre",
+  "Orochimaru-Boruto":       "Réduc dégâts finaux 30, earth/water dmg rate buff",
+  "Kurotsuchi":              "Absorption 40 + high DEF. Tank support",
+  "Hadès":                   "High DEF 60/60 + dmg rate. Hybrid tank support",
+};
+
+const ROLE_WEIGHTS = {
+  vanguard:  {"HP":3.5,"réduc attaque":3.5,"absorption":3.0,"défense PHY":2.5,"défense MAG":2.5,
+               "réduc dégats finaux":2.0,"réduc taux de dégats":2.0,"réduc CC":1.5,"vitesse":1.0,"attaque":1.0},
+  assaulter: {"vitesse":3.5,"attaque":3.0,"taux de dégâts":3.0,"augmente dégats finaux":2.5,
+               "ignore DEF":2.5,"augmente CRIT":2.0,"tour bonus":1.5,
+               "réduc défense (PHY/MAG)":2.0,"réduc défense PHY":1.5,"réduc défense MAG":1.5},
+  support:   {"vitesse":4.0,"augmentation CC":3.0,"réduc tour bonus":3.0,"réduc attaque":2.5,
+               "réduc taux de dégats":2.0,"HP":1.5,"réduc CC":2.0,"absorption":1.5,"réduc dégats finaux":1.5},
+};
+
+function getNinjaStats(name, chakra) {
+  const base = RAW.ninjas[name] || {};
+  const bonus = RAW.chakraBonuses[name]?.[chakra] || {};
+  const r = {};
+  for (const s of STAT_COLS) r[s] = (base[s]||0) + (bonus[s]||0);
+  return r;
+}
+
+function scoreNinja(name, chakra, buildMode) {
+  const role = getNinjaRole(name);
+  const stats = getNinjaStats(name, chakra);
+  const w = ROLE_WEIGHTS[role];
+  let sc = Object.entries(w).reduce((s,[k,v]) => s + (stats[k]||0)*v, 0);
+  if (role !== "vanguard") {
+    const spd = stats["vitesse"];
+    if (spd >= 118) sc += 80; else if (spd >= 116) sc += 30; else if (spd <= 112) sc -= 50;
+  }
+  return Math.round(sc);
+}
+
+function calcTeamStats(ninjas, chakra) {
+  const t = {};
+  for (const s of STAT_COLS) t[s] = 0;
+  for (const n of ninjas) {
+    if (!n) continue;
+    const st = getNinjaStats(n, chakra);
+    for (const s of STAT_COLS) t[s] += st[s];
+  }
+  return t;
+}
+
+function autoSuggest(chakra, buildMode) {
+  const plans = [
+    ["vanguard","assaulter","assaulter","support"],
+    ["vanguard","assaulter","support","support"],
+    ["vanguard","support","support","support"],
+  ];
+  let bestScore = -1, bestTeam = null;
+  for (const plan of plans) {
+    const used = new Set();
+    const team = plan.map(targetRole => {
+      const compat = NINJAS.filter(n =>
+        !used.has(n) &&
+        getNinjaRole(n) === targetRole &&
+        (!RAW.ninjaChakras[n] || RAW.ninjaChakras[n].includes(chakra))
+      );
+      const best = compat
+        .map(n => ({name:n, score:scoreNinja(n,chakra,buildMode)}))
+        .sort((a,b) => b.score - a.score)[0];
+      if (best) { used.add(best.name); return best.name; }
+      return null;
+    });
+    const sc = team.filter(Boolean).reduce((s,n) => s + scoreNinja(n,chakra,buildMode), 0);
+    if (sc > bestScore) { bestScore = sc; bestTeam = team; }
+  }
+  return bestTeam || [null,null,null,null];
+}
+
+// ── NinjaCard ─────────────────────────────────────────────────────────────────
+function NinjaCard({ninja, index, chakra, buildMode, otherNinjas, onChange}) {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [showStats, setShowStats] = useState(false);
+
+  const role = ninja ? getNinjaRole(ninja) : null;
+  const rcfg = role ? ROLE_CFG[role] : null;
+  const ninjaChakras = ninja ? (RAW.ninjaChakras[ninja]||[]) : [];
+  const stats = ninja ? getNinjaStats(ninja, chakra) : null;
+  const sc = ninja ? scoreNinja(ninja, chakra, buildMode) : null;
+  const tip = ninja ? NINJA_TIP[ninja] : null;
+
+  const otherRoleCounts = otherNinjas.filter(Boolean).reduce((c,n) => {
+    const r = getNinjaRole(n); return {...c,[r]:(c[r]||0)+1};
+  }, {});
+
+  const grouped = useMemo(() => {
+    const usedSet = new Set(otherNinjas.filter(Boolean));
+    const groups = {vanguard:[], assaulter:[], support:[]};
+    NINJAS.forEach(n => {
+      if (usedSet.has(n)) return;
+      if (!n.toLowerCase().includes(search.toLowerCase())) return;
+      if (RAW.ninjaChakras[n] && !RAW.ninjaChakras[n].includes(chakra)) return;
+      const r = getNinjaRole(n);
+      const atMax = (otherRoleCounts[r]||0) >= ROLE_CFG[r].max;
+      groups[r].push({name:n, score:scoreNinja(n,chakra,buildMode), atMax});
+    });
+    Object.values(groups).forEach(g => g.sort((a,b) => b.score - a.score));
+    return groups;
+  }, [chakra, buildMode, search, otherNinjas]);
+
+  const borderColor = rcfg ? rcfg.color+"88" : "#1e2d40";
+
+  return (
+    <div style={{background:"#0f1825",borderRadius:14,
+      border:`1px solid ${ninja ? borderColor : "#111d2e"}`,
+      overflow:"visible",position:"relative"}}>
+
+      <div style={{padding:"12px 14px 6px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <span style={{fontSize:11,color:"#334155",fontWeight:700,textTransform:"uppercase",letterSpacing:2}}>
+          NINJA {index+1}
+        </span>
+        <div style={{display:"flex",alignItems:"center",gap:8}}>
+          {role && (
+            <span style={{fontSize:11,padding:"2px 9px",borderRadius:20,fontWeight:700,
+              background:rcfg.color+"22",color:rcfg.color,border:`1px solid ${rcfg.color}44`}}>
+              {rcfg.emoji} {rcfg.label}
+            </span>
+          )}
+          {sc !== null && <span style={{fontSize:11,fontWeight:800,color:rcfg.color}}>{sc} pts</span>}
+        </div>
+      </div>
+
+      <div style={{padding:"0 14px 12px",position:"relative"}}>
+        <div onClick={()=>setOpen(o=>!o)} style={{
+          background:"#131c2e",
+          border:`2px solid ${ninja ? borderColor : "#1e2d40"}`,
+          borderRadius:10,padding:"11px 14px",cursor:"pointer",
+          color:ninja?"#f1f5f9":"#334155",fontSize:14,fontWeight:700,
+          display:"flex",justifyContent:"space-between",alignItems:"center",
+        }}>
+          <span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flex:1}}>
+            {ninja || "— Choisir un ninja —"}
+          </span>
+          <span style={{color:rcfg?.color||"#334155",fontSize:12,flexShrink:0,marginLeft:8,
+            display:"inline-block",transition:"transform 0.2s",transform:open?"rotate(180deg)":"none"}}>▼</span>
+        </div>
+
+        {open && (
+          <div style={{
+            position:"absolute",zIndex:400,top:"calc(100% - 2px)",left:14,right:14,
+            background:"#0c1524",border:"2px solid #1e3a5f",borderRadius:10,overflow:"hidden",
+            boxShadow:"0 20px 60px rgba(0,0,0,0.95)"
+          }}>
+            <input autoFocus value={search} onChange={e=>setSearch(e.target.value)}
+              placeholder="Rechercher un ninja..."
+              style={{background:"#131c2e",border:"none",borderBottom:"1px solid #1e2d40",
+                padding:"9px 14px",color:"#f1f5f9",fontSize:13,outline:"none",
+                width:"100%",boxSizing:"border-box"}}
+            />
+            <div style={{overflowY:"auto",maxHeight:300}}>
+              {ninja && (
+                <div onClick={()=>{onChange(null);setOpen(false);setSearch("");}}
+                  style={{padding:"8px 14px",cursor:"pointer",color:"#f87171",fontSize:13,
+                    borderBottom:"1px solid #0c1524",display:"flex",alignItems:"center",gap:6}}>
+                  ✕ Retirer ce ninja
+                </div>
+              )}
+              {["vanguard","assaulter","support"].map(r => {
+                const g = grouped[r];
+                if (!g || g.length === 0) return null;
+                const cfg = ROLE_CFG[r];
+                const sectionFull = (otherRoleCounts[r]||0) >= cfg.max;
+                return (
+                  <div key={r}>
+                    <div style={{padding:"5px 14px 3px",fontSize:10,fontWeight:800,
+                      color:sectionFull?"#2a3a4a":cfg.color,
+                      textTransform:"uppercase",letterSpacing:1,
+                      background:"#0f1825",borderBottom:"1px solid #0c1524",
+                      display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+                      <span>{cfg.emoji} {cfg.label}</span>
+                      {sectionFull && <span style={{color:"#2a3a4a",fontSize:9}}>MAX ATTEINT</span>}
+                    </div>
+                    {g.map(({name:n, score:s, atMax}) => (
+                      <div key={n}
+                        onClick={()=>{ if(!atMax){onChange(n);setOpen(false);setSearch("");} }}
+                        style={{padding:"8px 14px",cursor:atMax?"not-allowed":"pointer",
+                          fontSize:13,display:"flex",justifyContent:"space-between",alignItems:"center",
+                          gap:8,background:n===ninja?"#1a2d4a":"transparent",
+                          borderBottom:"1px solid #0c1524",
+                          color:atMax?"#2a3a4a":"#cbd5e1",opacity:atMax?0.35:1}}
+                        onMouseEnter={e=>{ if(!atMax) e.currentTarget.style.background="#131c2e"; }}
+                        onMouseLeave={e=>{ e.currentTarget.style.background=n===ninja?"#1a2d4a":"transparent"; }}
+                      >
+                        <span style={{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flex:1}}>{n}</span>
+                        <div style={{display:"flex",alignItems:"center",gap:6,flexShrink:0}}>
+                          <span style={{fontSize:10,color:"#334155"}}>
+                            {(RAW.ninjaChakras[n]||[]).map(c=>CHAKRA_EMOJI[c]).join("")}
+                          </span>
+                          <span style={{fontSize:12,fontWeight:800,color:atMax?"#2a3a4a":cfg.color}}>{s}</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {ninja && ninjaChakras.length > 0 && (
+        <div style={{padding:"0 14px 10px",display:"flex",gap:6,flexWrap:"wrap"}}>
+          {ninjaChakras.map(c => (
+            <span key={c} style={{
+              fontSize:11,padding:"3px 10px",borderRadius:20,fontWeight:600,
+              background:c===chakra?CHAKRA_COLOR[c]+"33":"#131c2e",
+              border:`1px solid ${c===chakra?CHAKRA_COLOR[c]:"#1e2d40"}`,
+              color:c===chakra?CHAKRA_COLOR[c]:"#334155"
+            }}>{CHAKRA_EMOJI[c]} {c}</span>
+          ))}
+        </div>
+      )}
+
+      {ninja && tip && (
+        <div style={{margin:"0 14px 8px",fontSize:11,color:"#334155",fontStyle:"italic",
+          lineHeight:1.5,borderLeft:`2px solid ${rcfg.color}44`,paddingLeft:8}}>
+          {tip}
+        </div>
+      )}
+
+      {ninja && (
+        <div style={{padding:"0 14px 14px"}}>
+          <button onClick={()=>setShowStats(s=>!s)} style={{
+            padding:"5px 14px",borderRadius:8,border:"1px solid #1e2d40",
+            background:"transparent",color:"#475569",fontSize:12,cursor:"pointer",fontWeight:600
+          }}>
+            {showStats ? "Masquer stats" : "Voir stats"}
+          </button>
+          {showStats && stats && (
+            <div style={{marginTop:8,background:"#0c1524",borderRadius:8,padding:10,
+              border:"1px solid #1e2d40"}}>
+              {STAT_COLS.map(s => {
+                const v = Math.round(stats[s]);
+                if (!v) return null;
+                return (
+                  <div key={s} style={{display:"flex",justifyContent:"space-between",
+                    padding:"2px 0",borderBottom:"1px solid #0f1825"}}>
+                    <span style={{fontSize:11,color:"#475569"}}>{s}</span>
+                    <span style={{fontSize:11,fontWeight:700,color:rcfg.color}}>+{v}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const makeFormation = name => ({name, ninjas:[null,null,null,null]});
+const F_COLORS = ["#f97316","#a78bfa","#34d399"];
+const F_NAMES  = ["Formation 1","Formation 2","Formation 3"];
+
+function App() {
+  const [chakra,     setChakra]     = useState("eau");
+  const [buildMode,  setBuildMode]  = useState("dps");
+  const [formations, setFormations] = useState([makeFormation("Formation 1")]);
+  const [activeForm, setActiveForm] = useState(0);
+  const [tab,        setTab]        = useState("builder");
+  const [showTip,    setShowTip]    = useState(true);
+
+  const fCount = formations.length;
+  const form   = formations[activeForm];
+
+  const setNinja = (fi, si, val) =>
+    setFormations(prev => prev.map((f,i) => i!==fi ? f : {
+      ...f, ninjas: f.ninjas.map((n,j) => j===si ? val : n)
+    }));
+
+  const addFormation = () => {
+    if (fCount < 3) {
+      setFormations(prev=>[...prev, makeFormation(F_NAMES[prev.length])]);
+      setActiveForm(fCount);
+    }
+  };
+  const removeFormation = i => {
+    if (fCount <= 1) return;
+    setFormations(prev => prev.filter((_,j) => j!==i));
+    setActiveForm(a => Math.min(a, fCount-2));
+  };
+
+  const modeColor = buildMode==="dps" ? "#f87171" : "#4ade80";
+  const modeTip = buildMode==="dps"
+    ? "Vitesse 118% obligatoire · CC sur le support · Dégâts + ignore DEF sur l'attaquant · Frappez en premier !"
+    : "3 chemins : DoT (Kakuzu/Hanzo) · Warrior Sakura burst · Assaulter direct. Mitigation sur toute l'équipe.";
+
+  const filled     = form.ninjas.filter(Boolean);
+  const teamStats  = useMemo(()=>calcTeamStats(form.ninjas,chakra),[form.ninjas,chakra]);
+  const roleCounts = useMemo(()=>
+    form.ninjas.filter(Boolean).reduce((c,n)=>{
+      const r=getNinjaRole(n); return {...c,[r]:(c[r]||0)+1};
+    },{}), [form.ninjas]);
+
+  const suggestion = useMemo(()=>autoSuggest(chakra,buildMode),[chakra,buildMode]);
+
+  const COMPARE_KEYS = ["attaque","réduc attaque","taux de dégâts","absorption",
+    "réduc tour bonus","augmentation CC","défense PHY","HP","augmente dégats finaux","ignore DEF"];
+  const allFormStats = useMemo(()=>
+    formations.map(f=>calcTeamStats(f.ninjas,chakra)),[formations,chakra]);
+  const maxCompare = useMemo(()=>
+    Math.max(...allFormStats.flatMap(st=>COMPARE_KEYS.map(k=>st[k]||0)),1),[allFormStats]);
+
+  const STAT_SECTIONS = [
+    {label:"⚔️ Offensif",    stats:["attaque","taux de dégâts","augmente dégats finaux","augmente CRIT","ignore DEF","tour bonus"]},
+    {label:"🛡️ Défensif",    stats:["défense PHY","défense MAG","réduc défense (PHY/MAG)","absorption","réduc absorption","réduc dégats finaux","réduc CC"]},
+    {label:"🗡️ Anti-ennemi", stats:["réduc attaque","réduc taux de dégats","réduc défense PHY","réduc défense MAG","augmentation CC","réduc tour bonus"]},
+    {label:"⚡ Base",         stats:["vitesse","HP"]},
+  ];
+
+  return (
+    <div style={{minHeight:"100vh",background:"#070d1a",color:"#e2e8f0",
+      fontFamily:"'Segoe UI',system-ui,sans-serif",padding:"24px 16px",
+      maxWidth:960,margin:"0 auto"}}>
+
+      <div style={{textAlign:"center",marginBottom:24}}>
+        <h1 style={{margin:0,fontSize:26,fontWeight:900,letterSpacing:3,
+          background:"linear-gradient(135deg,#f97316,#fbbf24 50%,#f97316)",
+          WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",textTransform:"uppercase"}}>
+          ⚡ Formation Ninja Builder
+        </h1>
+        <p style={{color:"#334155",margin:"6px 0 0",fontSize:12}}>
+          Construisez et analysez votre meilleure équipe
+        </p>
+      </div>
+
+      <div style={{display:"flex",gap:8,marginBottom:16,maxWidth:400,margin:"0 auto 16px"}}>
+        {[["dps","⚔️ DPS","#f87171"],["tank","🛡️ Tank","#4ade80"]].map(([m,l,c])=>(
+          <button key={m} onClick={()=>setBuildMode(m)} style={{
+            flex:1,padding:"10px 8px",borderRadius:10,
+            border:`2px solid ${buildMode===m?c:"#1e2d40"}`,
+            background:buildMode===m?c+"18":"transparent",
+            color:buildMode===m?c:"#334155",cursor:"pointer",
+            fontWeight:800,fontSize:13,transition:"all 0.2s"
+          }}>{l}</button>
+        ))}
+      </div>
+
+      {showTip && (
+        <div style={{background:modeColor+"10",border:`1px solid ${modeColor}28`,borderRadius:10,
+          padding:"10px 40px 10px 14px",marginBottom:16,fontSize:12,color:"#64748b",lineHeight:1.7,
+          position:"relative",maxWidth:720,margin:"0 auto 16px"}}>
+          <button onClick={()=>setShowTip(false)} style={{position:"absolute",top:10,right:12,
+            background:"none",border:"none",color:"#334155",cursor:"pointer",fontSize:14,lineHeight:1}}>✕</button>
+          <strong style={{color:modeColor}}>💡 {buildMode==="dps"?"DPS":"Tank"} :</strong> {modeTip}
+        </div>
+      )}
+      {!showTip && (
+        <div style={{textAlign:"center",marginBottom:14}}>
+          <button onClick={()=>setShowTip(true)} style={{fontSize:11,color:"#334155",background:"none",
+            border:"1px solid #1e2d40",borderRadius:6,padding:"3px 12px",cursor:"pointer"}}>
+            💡 Conseil mod
+          </button>
+        </div>
+      )}
+
+      <div style={{marginBottom:20,maxWidth:720,margin:"0 auto 20px"}}>
+        <div style={{fontSize:11,textTransform:"uppercase",letterSpacing:3,color:"#334155",marginBottom:8}}>
+          NATURE DU CHAKRA
+        </div>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+          {CHAKRAS.map(c=>(
+            <button key={c} onClick={()=>setChakra(c)} style={{
+              padding:"8px 18px",borderRadius:30,
+              border:`2px solid ${c===chakra?CHAKRA_COLOR[c]:"#1e2d40"}`,
+              background:c===chakra?CHAKRA_COLOR[c]+"22":"transparent",
+              color:c===chakra?CHAKRA_COLOR[c]:"#334155",cursor:"pointer",
+              fontWeight:700,fontSize:13,transition:"all 0.2s"
+            }}>{CHAKRA_EMOJI[c]} {c.charAt(0).toUpperCase()+c.slice(1)}</button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{maxWidth:720,margin:"0 auto 14px",display:"flex",alignItems:"center",gap:6,flexWrap:"wrap"}}>
+        {formations.map((f,i)=>(
+          <div key={i} onClick={()=>setActiveForm(i)} style={{
+            display:"flex",alignItems:"center",gap:4,padding:"7px 14px",borderRadius:20,
+            cursor:"pointer",transition:"all 0.2s",
+            background:activeForm===i?F_COLORS[i]+"22":"transparent",
+            border:`2px solid ${activeForm===i?F_COLORS[i]:F_COLORS[i]+"44"}`,
+            color:F_COLORS[i],fontWeight:700,fontSize:12
+          }}>
+            <span>{f.name}</span>
+            {fCount>1 && (
+              <span onClick={e=>{e.stopPropagation();removeFormation(i);}}
+                style={{marginLeft:2,cursor:"pointer",opacity:0.5,fontSize:16,lineHeight:1}}>×</span>
+            )}
+          </div>
+        ))}
+        {fCount<3 && (
+          <button onClick={addFormation} style={{
+            padding:"7px 14px",borderRadius:20,border:"2px dashed #1e2d40",
+            background:"transparent",color:"#334155",cursor:"pointer",fontSize:12,fontWeight:700
+          }}>+ Ajouter</button>
+        )}
+      </div>
+
+      <div style={{maxWidth:720,margin:"0 auto 20px",background:"#0c1220",borderRadius:12,
+        padding:4,display:"flex",gap:3}}>
+        {[["builder","🏗️ Builder"],["suggest","🤖 Suggestion"],
+          ["stats","📊 Stats"],["compare","⚖️ Comparer"],["effects","✨ Effets"]].map(([id,lbl])=>(
+          <button key={id} onClick={()=>setTab(id)} style={{
+            flex:1,padding:"8px 4px",border:"none",borderRadius:8,cursor:"pointer",
+            background:tab===id?modeColor:"transparent",
+            color:tab===id?"#070d1a":"#334155",fontWeight:800,fontSize:11,transition:"all 0.2s"
+          }}>{lbl}</button>
+        ))}
+      </div>
+
+      {/* ════ BUILDER ════ */}
+      {tab==="builder" && (
+        <div style={{maxWidth:720,margin:"0 auto"}}>
+          <div style={{display:"flex",gap:8,marginBottom:16}}>
+            {["vanguard","assaulter","support"].map(r=>{
+              const cfg=ROLE_CFG[r]; const cnt=roleCounts[r]||0;
+              return (
+                <div key={r} style={{flex:1,background:"#0c1220",borderRadius:10,
+                  padding:"8px 12px",border:`1px solid ${cnt>0?cfg.color+"44":"#111d2e"}`}}>
+                  <div style={{display:"flex",justifyContent:"space-between"}}>
+                    <span style={{fontSize:11,color:cfg.color,fontWeight:700}}>{cfg.emoji} {cfg.label}</span>
+                    <span style={{fontSize:11,color:"#334155"}}>{cnt}/{cfg.max}</span>
+                  </div>
+                  <div style={{marginTop:5,background:"#111d2e",borderRadius:3,height:4}}>
+                    <div style={{width:`${(cnt/cfg.max)*100}%`,height:"100%",
+                      background:cfg.color,borderRadius:3,transition:"width 0.3s"}}/>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:20}}>
+            {form.ninjas.map((ninja,i)=>(
+              <NinjaCard key={i} ninja={ninja} index={i} chakra={chakra} buildMode={buildMode}
+                otherNinjas={form.ninjas.filter((_,j)=>j!==i)}
+                onChange={n=>setNinja(activeForm,i,n)}
+              />
+            ))}
+          </div>
+
+          <div style={{background:"#0c1220",borderRadius:14,padding:"18px 24px",
+            display:"grid",gridTemplateColumns:"1fr 1fr 1fr 1fr",gap:12,border:"1px solid #111d2e"}}>
+            {[
+              {l:"Ninjas",  v:`${filled.length}/4`, c:"#f97316"},
+              {l:"Vitesse", v:filled.length>0?Math.round(filled.reduce((s,n)=>s+(getNinjaStats(n,chakra)["vitesse"]||0),0)):"—", c:"#facc15"},
+              {l:"HP",      v:(teamStats["HP"]||0)>0?`+${Math.round(teamStats["HP"])}%`:"—", c:"#4ade80"},
+              {l:"Attaque", v:(teamStats["attaque"]||0)>0?`+${Math.round(teamStats["attaque"])}%`:"—", c:"#f87171"},
+            ].map(({l,v,c})=>(
+              <div key={l} style={{textAlign:"center"}}>
+                <div style={{fontSize:22,fontWeight:900,color:c,lineHeight:1}}>{v}</div>
+                <div style={{fontSize:11,color:"#334155",marginTop:4}}>{l}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ════ SUGGESTION ════ */}
+      {tab==="suggest" && (
+        <div style={{maxWidth:720,margin:"0 auto"}}>
+          <div style={{background:modeColor+"10",border:`1px solid ${modeColor}30`,borderRadius:12,
+            padding:16,marginBottom:16}}>
+            <div style={{fontWeight:800,fontSize:14,color:modeColor,marginBottom:4}}>
+              🤖 Équipe optimale — {buildMode==="dps"?"⚔️ DPS":"🛡️ Tank"} / {CHAKRA_EMOJI[chakra]} {chakra.charAt(0).toUpperCase()+chakra.slice(1)}
+            </div>
+            <div style={{fontSize:12,color:"#475569",lineHeight:1.6,marginBottom:12}}>
+              Score pondéré par rôle. Rôles fixes par ninja. Règles de formation respectées.
+            </div>
+            <button onClick={()=>{
+              setFormations(prev=>prev.map((f,i)=>i!==activeForm?f:{...f,ninjas:suggestion}));
+              setTab("builder");
+            }} style={{width:"100%",padding:"11px",borderRadius:10,
+              border:`1px solid ${modeColor}`,background:modeColor+"18",
+              color:modeColor,fontWeight:800,fontSize:13,cursor:"pointer"}}>
+              ✅ Appliquer à {form.name}
+            </button>
+          </div>
+
+          {suggestion.map((n,i)=>{
+            if (!n) return null;
+            const role=getNinjaRole(n); const cfg=ROLE_CFG[role];
+            const sc=scoreNinja(n,chakra,buildMode);
+            const nChakras=RAW.ninjaChakras[n]||[];
+            return (
+              <div key={i} style={{background:"#0c1220",border:`1px solid ${cfg.color}44`,
+                borderRadius:12,padding:16,marginBottom:10}}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",marginBottom:10}}>
+                  <div>
+                    <span style={{display:"inline-block",padding:"2px 10px",borderRadius:20,
+                      fontSize:11,fontWeight:700,background:cfg.color+"22",color:cfg.color,marginBottom:6}}>
+                      {cfg.emoji} {cfg.label}
+                    </span>
+                    <div style={{fontWeight:800,fontSize:15,color:"#f1f5f9"}}>{n}</div>
+                  </div>
+                  <span style={{fontSize:18,fontWeight:900,color:cfg.color}}>{sc} pts</span>
+                </div>
+                {nChakras.length>0 && (
+                  <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
+                    {nChakras.map(c=>(
+                      <span key={c} style={{fontSize:11,padding:"2px 10px",borderRadius:20,fontWeight:600,
+                        background:c===chakra?CHAKRA_COLOR[c]+"33":"#131c2e",
+                        border:`1px solid ${c===chakra?CHAKRA_COLOR[c]:"#1e2d40"}`,
+                        color:c===chakra?CHAKRA_COLOR[c]:"#334155"}}>
+                        {CHAKRA_EMOJI[c]} {c}
+                      </span>
+                    ))}
+                  </div>
+                )}
+                {NINJA_TIP[n] && (
+                  <div style={{fontSize:12,color:"#475569",fontStyle:"italic",lineHeight:1.5,
+                    borderLeft:`2px solid ${cfg.color}44`,paddingLeft:10}}>
+                    {NINJA_TIP[n]}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+
+          <div style={{marginTop:8,padding:"10px 14px",background:"#0c1220",borderRadius:8,
+            border:"1px solid #111d2e",fontSize:11,color:"#334155",lineHeight:1.8}}>
+            <strong style={{color:"#475569"}}>Règles :</strong> 🛡️ Max 1 Avant-garde · ⚔️ Max 2 Attaquants · 🔵 Max 3 Supports
+          </div>
+        </div>
+      )}
+
+      {/* ════ STATS ════ */}
+      {tab==="stats" && (
+        <div style={{maxWidth:720,margin:"0 auto"}}>
+          {filled.length===0 ? (
+            <div style={{textAlign:"center",padding:60,color:"#334155"}}>
+              <div style={{fontSize:48,marginBottom:12}}>📊</div>
+              <p>Sélectionnez des ninjas dans le Builder</p>
+            </div>
+          ) : (
+            <>
+              <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:10,marginBottom:16}}>
+                {form.ninjas.filter(Boolean).map(n=>{
+                  const role=getNinjaRole(n); const cfg=ROLE_CFG[role];
+                  const sc=scoreNinja(n,chakra,buildMode);
+                  const maxSc=Math.max(...NINJAS.filter(x=>getNinjaRole(x)===role).map(x=>scoreNinja(x,chakra,buildMode)),1);
+                  const pct=Math.min(100,(sc/maxSc)*100);
+                  const r2=18, circ=2*Math.PI*r2;
+                  return (
+                    <div key={n} style={{background:"#0c1220",borderRadius:10,padding:"10px 8px",
+                      border:`1px solid ${cfg.color}33`,textAlign:"center"}}>
+                      <div style={{position:"relative",width:44,height:44,margin:"0 auto 6px"}}>
+                        <svg width="44" height="44" style={{transform:"rotate(-90deg)"}}>
+                          <circle cx="22" cy="22" r={r2} fill="none" stroke="#1e2d40" strokeWidth="4"/>
+                          <circle cx="22" cy="22" r={r2} fill="none" stroke={cfg.color} strokeWidth="4"
+                            strokeDasharray={circ} strokeDashoffset={circ*(1-pct/100)} strokeLinecap="round"/>
+                        </svg>
+                        <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",
+                          justifyContent:"center",fontSize:10,fontWeight:900,color:cfg.color}}>
+                          {Math.round(pct)}%
+                        </div>
+                      </div>
+                      <div style={{fontSize:10,fontWeight:700,color:"#e2e8f0",lineHeight:1.3,
+                        overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{n.split(" ")[0]}</div>
+                      <div style={{fontSize:10,color:cfg.color,marginTop:2}}>{cfg.emoji} {sc}</div>
+                    </div>
+                  );
+                })}
+              </div>
+              {STAT_SECTIONS.map(({label,stats})=>{
+                const hasAny=stats.some(s=>(teamStats[s]||0)>0);
+                if(!hasAny) return null;
+                const maxV=Math.max(...stats.map(s=>teamStats[s]||0),1);
+                return (
+                  <div key={label} style={{background:"#0c1220",borderRadius:12,padding:16,
+                    marginBottom:12,border:"1px solid #111d2e"}}>
+                    <div style={{fontWeight:800,fontSize:13,color:modeColor,marginBottom:12}}>{label}</div>
+                    {stats.map(s=>{
+                      const v=Math.round(teamStats[s]||0); if(!v) return null;
+                      return (
+                        <div key={s} style={{marginBottom:8}}>
+                          <div style={{display:"flex",justifyContent:"space-between",marginBottom:3}}>
+                            <span style={{fontSize:12,color:"#64748b"}}>{s}</span>
+                            <span style={{fontSize:12,fontWeight:700,color:modeColor}}>+{v}%</span>
+                          </div>
+                          <div style={{background:"#111d2e",borderRadius:4,height:5}}>
+                            <div style={{width:`${Math.min(100,(v/maxV)*100)}%`,height:"100%",
+                              background:modeColor,borderRadius:4,transition:"width 0.4s"}}/>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ════ COMPARE ════ */}
+      {tab==="compare" && (
+        <div style={{maxWidth:860,margin:"0 auto"}}>
+          {formations.every(f=>f.ninjas.every(n=>!n)) ? (
+            <div style={{textAlign:"center",padding:60,color:"#334155"}}>
+              <div style={{fontSize:48,marginBottom:12}}>⚖️</div>
+              <p>Construisez des formations dans le Builder</p>
+            </div>
+          ) : (
+            <>
+              <div style={{display:"grid",
+                gridTemplateColumns:fCount===1?"1fr":fCount===2?"1fr 1fr":"1fr 1fr 1fr",
+                gap:12,marginBottom:20}}>
+                {formations.map((f,i)=>{
+                  const sc=f.ninjas.filter(Boolean).reduce((s,n)=>s+scoreNinja(n,chakra,buildMode),0);
+                  const pct=Math.min(100,(sc/1200)*100);
+                  const grade=pct>=80?"S":pct>=65?"A":pct>=45?"B":pct>=25?"C":"D";
+                  const gc={S:"#fbbf24",A:"#4ade80",B:"#60a5fa",C:"#f97316",D:"#f87171"}[grade];
+                  const rr=36, circ=2*Math.PI*rr;
+                  return (
+                    <div key={i} style={{background:"#0c1220",borderRadius:14,
+                      border:`2px solid ${F_COLORS[i]}44`,padding:16,textAlign:"center",
+                      cursor:"pointer"}} onClick={()=>setActiveForm(i)}>
+                      <div style={{fontSize:13,fontWeight:800,color:F_COLORS[i],marginBottom:10}}>{f.name}</div>
+                      <div style={{position:"relative",display:"inline-block",width:80,height:80}}>
+                        <svg width="80" height="80" style={{transform:"rotate(-90deg)"}}>
+                          <circle cx="40" cy="40" r={rr} fill="none" stroke="#1e2d40" strokeWidth="6"/>
+                          <circle cx="40" cy="40" r={rr} fill="none" stroke={F_COLORS[i]} strokeWidth="6"
+                            strokeDasharray={circ} strokeDashoffset={circ*(1-pct/100)} strokeLinecap="round"/>
+                        </svg>
+                        <div style={{position:"absolute",inset:0,display:"flex",flexDirection:"column",
+                          alignItems:"center",justifyContent:"center"}}>
+                          <span style={{fontSize:26,fontWeight:900,color:gc,lineHeight:1}}>{grade}</span>
+                          <span style={{fontSize:10,color:"#334155"}}>{Math.round(pct)}%</span>
+                        </div>
+                      </div>
+                      <div style={{fontSize:20,fontWeight:900,color:F_COLORS[i],marginTop:8}}>{sc} pts</div>
+                      <div style={{marginTop:8,display:"flex",gap:4,justifyContent:"center",flexWrap:"wrap"}}>
+                        {f.ninjas.filter(Boolean).map((n,j)=>{
+                          const rc=ROLE_CFG[getNinjaRole(n)];
+                          return <span key={j} style={{fontSize:10,padding:"2px 8px",borderRadius:20,
+                            background:rc.color+"22",color:rc.color,fontWeight:700}}>
+                            {rc.emoji} {n.split(" ")[0]}
+                          </span>;
+                        })}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div style={{background:"#0c1220",borderRadius:12,padding:16,marginBottom:14,
+                border:"1px solid #111d2e"}}>
+                <div style={{fontWeight:800,fontSize:13,color:"#475569",marginBottom:12}}>👥 Roster</div>
+                <div style={{display:"grid",
+                  gridTemplateColumns:fCount===1?"1fr":fCount===2?"1fr 1fr":"1fr 1fr 1fr",gap:12}}>
+                  {formations.map((f,i)=>(
+                    <div key={i}>
+                      <div style={{fontSize:12,fontWeight:800,color:F_COLORS[i],marginBottom:8}}>{f.name}</div>
+                      {f.ninjas.map((n,j)=>{
+                        const role=n?getNinjaRole(n):"support"; const cfg=ROLE_CFG[role];
+                        return (
+                          <div key={j} style={{display:"flex",alignItems:"center",gap:6,marginBottom:5,
+                            padding:"6px 10px",background:"#0f1825",borderRadius:8,
+                            border:`1px solid ${n?cfg.color+"33":"#111d2e"}`}}>
+                            <span>{cfg.emoji}</span>
+                            <div style={{overflow:"hidden",flex:1}}>
+                              <div style={{fontSize:12,color:n?"#e2e8f0":"#334155",
+                                overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{n||"—"}</div>
+                              {n && <div style={{fontSize:10,color:"#334155"}}>{scoreNinja(n,chakra,buildMode)} pts</div>}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{background:"#0c1220",borderRadius:12,padding:16,border:"1px solid #111d2e"}}>
+                <div style={{fontWeight:800,fontSize:13,color:"#475569",marginBottom:10}}>📊 Statistiques</div>
+                <div style={{display:"flex",gap:12,marginBottom:12,flexWrap:"wrap"}}>
+                  {formations.map((f,i)=>(
+                    <span key={i} style={{display:"flex",alignItems:"center",gap:5,fontSize:12,color:F_COLORS[i],fontWeight:700}}>
+                      <span style={{width:10,height:10,background:F_COLORS[i],borderRadius:2,display:"inline-block"}}/>
+                      {f.name}
+                    </span>
+                  ))}
+                </div>
+                {COMPARE_KEYS.map(k=>{
+                  const vals=allFormStats.map(st=>Math.round(st[k]||0));
+                  if(vals.every(v=>!v)) return null;
+                  return (
+                    <div key={k} style={{marginBottom:10}}>
+                      <div style={{fontSize:11,color:"#475569",marginBottom:4}}>{k}</div>
+                      {vals.map((v,i)=>(
+                        <div key={i} style={{display:"flex",alignItems:"center",gap:6,marginBottom:3}}>
+                          <span style={{fontSize:10,color:F_COLORS[i],fontWeight:700,width:20}}>F{i+1}</span>
+                          <div style={{flex:1,background:"#111d2e",borderRadius:3,height:5,overflow:"hidden"}}>
+                            <div style={{width:`${Math.min(100,(v/maxCompare)*100)}%`,height:"100%",
+                              background:F_COLORS[i],borderRadius:3,transition:"width 0.4s"}}/>
+                          </div>
+                          <span style={{fontSize:11,fontWeight:700,
+                            color:v>0?F_COLORS[i]:"#1e2d40",width:36,textAlign:"right"}}>
+                            {v>0?"+"+v:"—"}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {/* ════ EFFECTS ════ */}
+      {tab==="effects" && (
+        <div style={{maxWidth:720,margin:"0 auto"}}>
+          {filled.length===0 ? (
+            <div style={{textAlign:"center",padding:60,color:"#334155"}}>
+              <div style={{fontSize:48,marginBottom:12}}>✨</div>
+              <p>Sélectionnez des ninjas dans le Builder</p>
+            </div>
+          ) : form.ninjas.filter(Boolean).map(n=>{
+            const role=getNinjaRole(n); const cfg=ROLE_CFG[role];
+            const nChakras=RAW.ninjaChakras[n]||[];
+            return (
+              <div key={n} style={{background:"#0c1220",border:`1px solid ${cfg.color}33`,
+                borderRadius:12,padding:16,marginBottom:12}}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+                  <div style={{display:"flex",alignItems:"center",gap:8}}>
+                    <span style={{padding:"2px 10px",borderRadius:20,fontSize:11,fontWeight:700,
+                      background:cfg.color+"22",color:cfg.color}}>
+                      {cfg.emoji} {cfg.label}
+                    </span>
+                    <span style={{fontWeight:800,fontSize:14,color:"#f1f5f9"}}>{n}</span>
+                  </div>
+                  <div style={{display:"flex",gap:4}}>
+                    {nChakras.map(c=>(
+                      <span key={c} style={{fontSize:11,padding:"2px 8px",borderRadius:20,fontWeight:600,
+                        background:c===chakra?CHAKRA_COLOR[c]+"33":"#131c2e",
+                        border:`1px solid ${c===chakra?CHAKRA_COLOR[c]:"#1e2d40"}`,
+                        color:c===chakra?CHAKRA_COLOR[c]:"#334155"}}>
+                        {CHAKRA_EMOJI[c]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                {NINJA_TIP[n] && (
+                  <div style={{fontSize:12,color:cfg.color,fontStyle:"italic",marginBottom:8}}>
+                    💡 {NINJA_TIP[n]}
+                  </div>
+                )}
+                <div style={{fontSize:12,color:"#94a3b8",lineHeight:1.7,padding:"10px 12px",
+                  background:"#0f1825",borderRadius:8,borderLeft:`3px solid ${cfg.color}`}}>
+                  {RAW.effects[n] && RAW.effects[n]!=="RIEN"
+                    ? RAW.effects[n]
+                    : <span style={{color:"#334155",fontStyle:"italic"}}>Aucun effet passif spécial</span>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      <div style={{marginTop:36,textAlign:"center",fontSize:10,color:"#111d2e"}}>
+        Formation Ninja Builder — {NINJAS.length} ninjas disponibles
+      </div>
+    </div>
+  );
+}
+
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>
